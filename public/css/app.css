@@ -226,11 +226,11 @@ details[open] > summary { margin-bottom: 1rem; }
 /* Ingreso */
 .portada { display: grid; grid-template-rows: auto 1fr; min-height: 100vh; background: var(--noche); color: #fff; }
 .portada-luces { display: flex; height: 6rem; overflow: hidden; }
-.portada .caja { align-self: start; width: min(25rem, calc(100% - 2rem)); margin: clamp(1rem, 6vh, 4rem) auto 3rem; }
-.portada h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); margin-bottom: .375rem; }
-.portada .caja > p { color: #b9cfd1; margin-bottom: 1.75rem; }
+.portada .caja { align-self: start; width: min(25rem, calc(100% - 2rem)); margin: clamp(.5rem, 4vh, 4rem) auto 3rem; }
+.portada h1 { font-size: clamp(2rem, 6vw, 2.5rem); margin-bottom: .375rem; }
+.portada .caja > p { color: #b9cfd1; margin-bottom: 1.25rem; }
 .portada .hoja { color: var(--tinta); border: 0; }
-.pruebas { display: grid; gap: .5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+.pruebas { display: grid; gap: .5rem; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--linea); }
 .pruebas .boton { width: 100%; }
 
 dialog { max-width: 27rem; padding: 1.5rem; border: 0; border-radius: 8px; color: var(--tinta); }

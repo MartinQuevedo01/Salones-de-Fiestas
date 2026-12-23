@@ -12,16 +12,9 @@
             <h1>{{ \App\Models\Salon::actual()->nombre }}</h1>
             <p>Agenda, presupuestos y cobros del salón.</p>
             <div class="hoja">
-                <form class="formulario" method="post" action="{{ route('ingresar') }}">
-                    @csrf
-                    <x-campo nombre="email" etiqueta="Email" tipo="email" autocomplete="username" required autofocus />
-                    <x-campo nombre="password" etiqueta="Contraseña" tipo="password" autocomplete="current-password" required />
-                    <label class="tilde"><input type="checkbox" name="recordar" value="1"> Seguir conectado en este equipo</label>
-                    <button class="boton principal">Ingresar</button>
-                </form>
                 @if (config('salon.demo'))
                     <div class="pruebas">
-                        <p>Es una versión de prueba, con datos inventados. Entrá con uno de estos usuarios:</p>
+                        <p>Es una versión de prueba, con datos inventados.</p>
                         @foreach (['duenio@salon.test' => 'Entrar como dueño', 'recepcion@salon.test' => 'Entrar como recepción'] as $email => $texto)
                             <form method="post" action="{{ route('ingresar') }}">
                                 @csrf
@@ -32,6 +25,13 @@
                         @endforeach
                     </div>
                 @endif
+                <form class="formulario" method="post" action="{{ route('ingresar') }}">
+                    @csrf
+                    <x-campo nombre="email" etiqueta="Email" tipo="email" autocomplete="username" :autofocus="! config('salon.demo')" required />
+                    <x-campo nombre="password" etiqueta="Contraseña" tipo="password" autocomplete="current-password" required />
+                    <label class="tilde"><input type="checkbox" name="recordar" value="1"> Seguir conectado en este equipo</label>
+                    <button class="boton principal">Ingresar</button>
+                </form>
             </div>
         </div>
     </div>
