@@ -1,0 +1,1 @@
+<svg class="foco" viewBox="0 0 34 46" aria-hidden="true"><rect class="casquillo" x="12" y="0" width="10" height="10" rx="1.500"/><path class="vidrio" d="M17 11c7.500 0 12.500 5.500 12.500 12.600C29.500 32 24 40.500 17 44 10 40.500 4.500 32 4.500 23.600 4.500 16.500 9.500 11 17 11z"/></svg>

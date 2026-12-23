@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salones de Fiestas: demo</title>
+<meta name="description" content="Sistema de gestión para un salón de fiestas: agenda, presupuestos, pagos, invitados y mesas. Demo de Laravel que corre en el navegador.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: 'Caprasimo'; src: url('fuentes/caprasimo.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Figtree'; src: url('fuentes/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #10333a; color: #fff; font: 400 1rem/1.5 'Figtree', system-ui, sans-serif; }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; padding: .5rem 1rem; background: #ffc24b; color: #13292d; font-size: .9375rem; }
+  .demo p { margin: 0 auto 0 0; }
+  .demo a, .demo button { padding: .25rem 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  :focus-visible { outline: 3px solid #13292d; outline-offset: 2px; }
+  .marco { position: relative; flex: 1; min-height: 0; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #f1f5f4; }
+  .cargando { position: absolute; top: 0; left: 0; z-index: 2; width: 100%; height: 3px; overflow: hidden; }
+  .cargando::after { content: ''; display: block; width: 35%; height: 100%; background: #ffc24b; animation: pasar 1s ease-in-out infinite; }
+  @keyframes pasar { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+  .espera { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: .75rem; padding: 1.5rem; text-align: center; }
+  .espera h1 { margin: 0; font: 400 clamp(2rem, 7vw, 3.25rem)/1.1 'Caprasimo', Georgia, serif; }
+  .espera p { margin: 0; max-width: 30rem; color: #c9dadc; }
+  .luces { display: flex; gap: clamp(.5rem, 2vw, 1.125rem); margin: .75rem 0; }
+  .luces svg { width: clamp(1.25rem, 5vw, 2rem); height: auto; }
+  .luces .vidrio { fill: transparent; stroke: #6f9297; stroke-width: 2; transition: fill .3s, stroke .3s; }
+  .luces .on { filter: drop-shadow(0 0 8px rgb(255 194 75 / .75)); }
+  .luces .on .vidrio { fill: #ffc24b; stroke: #ffc24b; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .cargando::after { animation: none; width: 100%; } .luces .vidrio { transition: none; } }
+</style>
+</head>
+<body>
+<div class="demo">
+  <p>Demo con datos inventados. Todo corre en tu navegador: nadie más ve lo que cargues.</p>
+  <button type="button" id="reiniciar" hidden>Volver a los datos iniciales</button>
+  <a href="https://github.com/MartinQuevedo01/Salones-de-Fiestas">Ver el código</a>
+</div>
+<div class="marco">
+  <div class="espera" id="espera" role="status">
+    <h1>Salones de Fiestas</h1>
+    <div class="luces" id="luces" aria-hidden="true"></div>
+    <p id="mensaje">Descargando la aplicación…</p>
+  </div>
+  <div class="cargando" id="cargando" hidden></div>
+  <iframe id="pantalla" title="Aplicación" hidden></iframe>
+</div>
+<noscript>La demo necesita JavaScript.</noscript>
+<script type="module" src="navegador.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+<svg class="guirnalda-cable" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4{!! str_repeat('q50 36 100 0', 12) !!}" fill="none" stroke="#6f9297" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>

@@ -1,0 +1,15 @@
+{
+  "name": "demo-salones-de-fiestas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "empaquetar": "node empaquetar.mjs",
+    "probar": "node probar.mjs"
+  },
+  "devDependencies": {
+    "@php-wasm/universal": "3.1.72",
+    "@php-wasm/web-8-4": "3.1.72",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.49.1"
+  }
+}
